@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>سلة الطلبات - مطعمنا الإلكتروني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #fff8f0;
+      color: #3e2723;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(90deg, #d35400, #f39c12);
+      padding: 25px 20px;
+      text-align: center;
+      color: white;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    nav {
+      background-color: #f39c12;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 12px 0;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #d35400;
+      color: #fff8f0;
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto 80px;
+      padding: 0 20px;
+      text-align: right;
+    }
+    h2 {
+      font-size: 36px;
+      color: #d35400;
+      margin-bottom: 40px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 1px 1px 3px #b75c00;
+    }
+    .cart-item {
+      background: linear-gradient(135deg, #fbe9e7 0%, #fff3e0 100%);
+      border-radius: 15px;
+      padding: 18px 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(211, 84, 0, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .item-name {
+      font-size: 22px;
+      color: #d35400;
+      font-weight: 700;
+    }
+    .item-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #b75c00;
+    }
+    .remove-btn {
+      background-color: #d35400;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      font-weight: 700;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .remove-btn:hover {
+      background-color: #f39c12;
+    }
+    .total {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #d35400;
+      letter-spacing: 1.5px;
+      text-shadow: 1px 1px 4px #b75c00;
+    }
+    .empty-msg {
+      text-align: center;
+      font-size: 22px;
+      color: #6d4c41;
+      margin-top: 60px;
+    }
+    .actions {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .clear-btn {
+      background-color: #d35400;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-weight: 700;
+      font-size: 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 12px rgba(211, 84, 0, 0.5);
+    }
+    .clear-btn:hover {
+      background-color: #f39c12;
+    }
+  </style>
+</head>
+<body>
+  <header>مطعمنا الإلكتروني</header>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="menu.html">قائمة الطعام</a>
+    <a href="tables.html">التربيزات والأسعار</a>
+    <a href="cart.html" style="background-color:#d35400; color:#fff; border-radius:6px;">السلة 🛒</a>
+  </nav>
+
+  <div class="container">
+    <h2>سلة الطلبات</h2>
+
+    <div id="cart-items"></div>
+
+    <div class="total" id="total-price"></div>
+
+    <div class="actions">
+      <button class="clear-btn" onclick="clearCart()">تفريغ السلة</button>
+    </div>
+  </div>
+
+  <script>
+    const cartItemsContainer = document.getElementById('cart-items');
+    const totalPriceEl = document.getElementById('total-price');
+
+    // استدعاء السلة من localStorage
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p class="empty-msg">السلة فارغة حالياً.</p>';
+        totalPriceEl.textContent = '';
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += Number(item.price);
+
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+
+        div.innerHTML = `
+          <div class="item-name">${item.name}</div>
+          <div class="item-price">${item.price} جنيه</div>
+          <button class="remove-btn" onclick="removeItem(${index})">حذف</button>
+        `;
+
+        cartItemsContainer.appendChild(div);
+      });
+
+      totalPriceEl.textContent = `الإجمالي: ${total} جنيه`;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+      updateCartCount();
+    }
+
+    function clearCart() {
+      if (confirm('هل أنت متأكد أنك تريد تفريغ السلة؟')) {
+        cart = [];
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+        updateCartCount();
+      }
+    }
+
+    function updateCartCount() {
+      const countEl = document.getElementById('cart-count');
+      if (countEl) {
+        countEl.textContent = cart.length;
+      }
+    }
+
+    renderCart();
+    updateCartCount();
+  </script>
+</body>
+</html>

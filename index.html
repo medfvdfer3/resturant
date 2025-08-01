@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مطعمنا - الصفحة الرئيسية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #fff8f0;
+      color: #3e2723;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(90deg, #d35400, #f39c12);
+      padding: 25px 20px;
+      text-align: center;
+      color: white;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    nav {
+      background-color: #f39c12;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 12px 0;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #d35400;
+      color: #fff8f0;
+      text-decoration: underline;
+    }
+    .hero {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80') no-repeat center center/cover;
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    .hero h1 {
+      font-size: 52px;
+      background-color: rgba(211, 84, 0, 0.75);
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(211, 84, 0, 0.9);
+      text-align: center;
+      max-width: 90%;
+    }
+    main {
+      max-width: 960px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+    main h2 {
+      font-size: 34px;
+      color: #d35400;
+      margin-bottom: 25px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+    main p {
+      font-size: 20px;
+      margin-bottom: 22px;
+      color: #5d4037;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: justify;
+    }
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+    .feature-box {
+      background-color: #fbe9e7;
+      border-radius: 15px;
+      padding: 30px 35px;
+      width: 300px;
+      box-shadow: 0 6px 15px rgba(211, 84, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(211, 84, 0, 0.55);
+    }
+    .feature-box h3 {
+      color: #d35400;
+      margin-bottom: 16px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .feature-box p {
+      font-size: 18px;
+      color: #6d4c41;
+      line-height: 1.6;
+      text-align: justify;
+    }
+    footer {
+      background: #d35400;
+      color: white;
+      padding: 20px 10px;
+      text-align: center;
+      font-size: 15px;
+      letter-spacing: 1.2px;
+      box-shadow: 0 -3px 6px rgba(0,0,0,0.15);
+    }
+    /* Responsive */
+    @media (max-width: 760px) {
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+      .feature-box {
+        width: 90%;
+        margin-bottom: 25px;
+      }
+      main h2 {
+        font-size: 28px;
+      }
+      main p {
+        font-size: 18px;
+      }
+      .hero h1 {
+        font-size: 36px;
+        padding: 15px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>مطعمنا الإلكتروني</header>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="menu.html">قائمة الطعام</a>
+    <a href="tables.html">التربيزات والأسعار</a>
+  </nav>
+
+  <section class="hero">
+    <h1>أشهى الأطباق وأفضل خدمة في أجواء عائلية دافئة</h1>
+  </section>
+
+  <main>
+    <h2>عن مطعمنا</h2>
+    <p>
+      منذ عام 2010، نسعى في مطعمنا لتقديم تجربة طعام لا تُنسى لكل زائر يختار أن يجلس على مائدتنا. نحرص على اختيار أفضل المكونات الطازجة والطهي على يد أمهر الطهاة الذين يجمعون بين الإبداع والمهارة ليقدموا لكم أطباقًا ترضي جميع الأذواق. هدفنا هو أن نقدم لكم أجواءً مريحة وأنيقة تجمع بين العائلة والأصدقاء في مكان واحد.
+    </p>
+    <p>
+      نقدم مجموعة واسعة من الأطباق التقليدية والعالمية، مزينة بأحدث اللمسات العصرية، لنضمن لكم تجربة مميزة لا تُشبه أي مكان آخر. من المقبلات الشهية إلى الحلويات الرائعة، تجدون لدينا كل ما يبعث في نفوسكم السعادة والراحة.
+    </p>
+    <p>
+      مطعمنا هو المكان الأمثل لكل من يبحث عن جودة لا تُضاهى، خدمة ممتازة، وأجواء دافئة تجمع الأحبة. نسعى لأن نكون وجهتكم الأولى لكل مناسبة، سواء كانت عشاء رومانسي، تجمع عائلي، أو لقاء عمل.
+    </p>
+
+    <h2>مهمتنا ورؤيتنا</h2>
+    <p>
+      نؤمن في مطعمنا أن الطعام ليس مجرد وجبة، بل هو لغة تجمع الناس، تعبر عن المحبة والاهتمام، وتهدي أجمل الذكريات. لذلك، فإن مهمتنا هي تقديم أفضل الأطعمة مع الحفاظ على جودة عالية وخدمة راقية تلبي تطلعاتكم.
+    </p>
+    <p>
+      رؤيتنا هي أن نكون الرائدين في تقديم تجربة طعام متميزة تجمع بين الأصالة والابتكار، في بيئة تجعل كل زائر يشعر وكأنه في منزله، مع التزامنا بالاستدامة والمسؤولية تجاه المجتمع والبيئة.
+    </p>
+
+    <h2>لماذا تختارنا؟</h2>
+    <p>
+      نحرص على تقديم أفضل تجربة من خلال مجموعة من القيم والخدمات التي تميزنا:
+    </p>
+    <ul style="max-width: 800px; margin: 0 auto 40px; text-align: right; font-size: 18px; color: #6d4c41; line-height: 1.8;">
+      <li><strong>مكونات طازجة وجودة عالية:</strong> نختار بعناية مكوناتنا من موردين موثوقين ونستخدم المنتجات الطازجة فقط لضمان نكهة لا تُنسى.</li>
+      <li><strong>قائمة طعام متنوعة:</strong> نقدم تشكيلة كبيرة تشمل الأطباق المحلية والعالمية، مع خيارات خاصة للنباتيين وعشاق الأطعمة الصحية.</li>
+      <li><strong>أجواء مريحة وراقية:</strong> تصميم داخلي أنيق وديكور دافئ، مزود بإضاءة هادئة وموسيقى مناسبة تجعل زيارتك تجربة فريدة.</li>
+      <li><strong>خدمة عملاء استثنائية:</strong> فريق مدرب ومحترف يهتم بتلبية كل احتياجاتك بابتسامة واهتمام.</li>
+      <li><strong>الالتزام بالنظافة والسلامة:</strong> نتبع أعلى معايير النظافة ونضمن بيئة صحية وآمنة لكم ولعائلاتكم.</li>
+    </ul>
+
+    <h2>تجارب عملائنا</h2>
+    <p>
+      رضى زبائننا هو أكبر شهادة على نجاحنا، ونفخر بأننا كسبنا ثقتهم عبر السنوات. نشارككم بعضًا من آراء زوارنا الكرام:
+    </p>
+    <p style="font-style: italic; color: #8d6e63; max-width: 700px; margin: 0 auto 30px; text-align: center;">
+      "أفضل مطعم في المدينة، كل زيارة لها مذاق خاص وجو لا ينسى." - سارة م.<br />
+      "الخدمة ممتازة والأكل لذيذ جداً، دائمًا أعود له مع عائلتي." - أحمد ر.<br />
+      "قائمة الطعام متنوعة وتناسب كل الأذواق، أنصح به بشدة!" - ليلى ع.<br />
+      "المطعم دائماً ما يفاجئني بأطباقه الجديدة والمبتكرة." - محمد ح.
+    </p>
+
+    <h2>الاستدامة والمسؤولية الاجتماعية</h2>
+    <p>
+      نؤمن بأهمية المحافظة على بيئتنا ومجتمعنا، لذلك نتبع سياسات مستدامة تشمل تقليل الهدر، استخدام مواد صديقة للبيئة، ودعم المزارعين المحليين. كما نشارك في فعاليات خيرية ونهدف لتقديم الأفضل دائماً بما يخدم الجميع.
+    </p>
+
+    <div class="features">
+      <div class="feature-box">
+        <h3>مكونات طازجة</h3>
+        <p>نستخدم فقط أجود المكونات الطازجة لضمان جودة وطعم لا مثيل له، مع متابعة دائمة لمصدر كل مكون.</p>
+      </div>
+      <div class="feature-box">
+        <h3>تنوع واسع</h3>
+        <p>قائمة طعام غنية ومتجددة تناسب جميع الأذواق، من الأطباق التقليدية إلى الوصفات العصرية المبتكرة.</p>
+      </div>
+      <div class="feature-box">
+        <h3>خدمة مميزة</h3>
+        <p>فريقنا مدرب على تقديم خدمة راقية وسريعة مع اهتمام خاص بتفاصيل طلبات كل عميل.</p>
+      </div>
+    </div>
+
+    <h2>تواصل معنا</h2>
+    <p>
+      نحن هنا لخدمتكم. لأي استفسار أو حجز، لا تترددوا في التواصل معنا عبر الهاتف، البريد الإلكتروني، أو زيارتنا مباشرة في موقعنا:
+    </p>
+    <p style="font-weight: bold; max-width: 700px; margin: 0 auto 15px;">
+      هاتف: 0123456789<br />
+      البريد الإلكتروني: info@mat3amna.com<br />
+      العنوان: شارع المطاعم، المدينة، مصر
+    </p>
+
+    <h2>تابعنا على وسائل التواصل الاجتماعي</h2>
+    <p>
+      لا تفوتوا أحدث العروض والأطباق الجديدة من خلال متابعتنا على:
+    </p>
+    <ul style="max-width: 700px; margin: 0 auto; text-align: right; font-size: 18px; color: #6d4c41; line-height: 1.8;">
+      <li><a href="#" target="_blank" style="color: #d35400; text-decoration: none;">فيسبوك</a></li>
+      <li><a href="#" target="_blank" style="color: #d35400; text-decoration: none;">إنستغرام</a></li>
+      <li><a href="#" target="_blank" style="color: #d35400; text-decoration: none;">تويتر</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2025 مطعمنا الإلكتروني
+  </footer>
+</body>
+</html>

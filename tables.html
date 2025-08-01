@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مطعمنا - التربيزات والأسعار</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #fff8f0;
+      color: #3e2723;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(90deg, #d35400, #f39c12);
+      padding: 25px 20px;
+      text-align: center;
+      color: white;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    nav {
+      background-color: #f39c12;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 12px 0;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      position: relative;
+    }
+    nav a:hover {
+      background-color: #d35400;
+      color: #fff8f0;
+      text-decoration: underline;
+    }
+    nav a.active {
+      background-color: #d35400;
+      color: #fff8f0;
+      border-radius: 6px;
+    }
+
+    .hero {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=80') no-repeat center center/cover;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    .hero h1 {
+      font-size: 48px;
+      background-color: rgba(211, 84, 0, 0.7);
+      padding: 15px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(211, 84, 0, 0.9);
+      text-align: center;
+      max-width: 90%;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 40px auto 80px;
+      padding: 0 20px;
+      text-align: right;
+    }
+    main h2 {
+      font-size: 36px;
+      color: #d35400;
+      margin-bottom: 30px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 1px 1px 3px #b75c00;
+    }
+
+    .table-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .table-card {
+      background: linear-gradient(135deg, #fbe9e7 0%, #fff3e0 100%);
+      border-radius: 20px;
+      padding: 25px 30px;
+      width: 280px;
+      box-shadow: 0 8px 25px rgba(211, 84, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .table-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 18px 40px rgba(211, 84, 0, 0.45);
+    }
+    .table-card h3 {
+      color: #d35400;
+      font-size: 28px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .table-card p {
+      font-size: 18px;
+      color: #6d4c41;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .price {
+      font-weight: 800;
+      font-size: 22px;
+      color: #b75c00;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    .reserve-btn {
+      background-color: #d35400;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 10px rgba(211, 84, 0, 0.4);
+    }
+    .reserve-btn:hover {
+      background-color: #f39c12;
+      box-shadow: 0 6px 14px rgba(243, 156, 18, 0.6);
+    }
+
+    footer {
+      background: #d35400;
+      color: white;
+      padding: 20px 10px;
+      text-align: center;
+      font-size: 15px;
+      letter-spacing: 1.2px;
+      box-shadow: 0 -3px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      main {
+        padding: 0 15px;
+      }
+      .table-list {
+        flex-direction: column;
+        align-items: center;
+      }
+      .table-card {
+        width: 90%;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-size: 32px;
+        padding: 15px 20px;
+      }
+      main h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>مطعمنا الإلكتروني</header>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="menu.html">قائمة الطعام</a>
+    <a href="tables.html" class="active">التربيزات والأسعار</a>
+    <a href="cart.html" style="position:relative;">
+      🛒 السلة 
+      <span id="cart-count" style="
+        position: absolute; 
+        top: -8px; 
+        right: -14px; 
+        background: #b75c00; 
+        color: white; 
+        border-radius: 50%; 
+        padding: 2px 7px; 
+        font-size: 14px;
+        font-weight: bold;">0</span>
+    </a>
+  </nav>
+
+  <section class="hero">
+    <h1>اختار التربيزه المناسبة لجلسة مميزة</h1>
+  </section>
+
+  <main>
+    <h2>التربيزات المتاحة والأسعار</h2>
+
+    <div class="table-list">
+      <div class="table-card">
+        <h3>تربيزه صغيرة</h3>
+        <p>مثالية لجلوس شخصين أو ثلاثة، تصميم مريح وبسيط يناسب الأوقات السريعة.</p>
+        <p class="price">سعر الساعة: 30 جنيه</p>
+        <button class="reserve-btn" onclick="addToCart('تربيزه صغيرة', 30)">احجز الآن</button>
+      </div>
+
+      <div class="table-card">
+        <h3>تربيزه متوسطة</h3>
+        <p>تناسب أربع إلى ستة أشخاص، توفر مساحة إضافية مع تصميم أنيق وعصري.</p>
+        <p class="price">سعر الساعة: 50 جنيه</p>
+        <button class="reserve-btn" onclick="addToCart('تربيزه متوسطة', 50)">احجز الآن</button>
+      </div>
+
+      <div class="table-card">
+        <h3>تربيزه كبيرة</h3>
+        <p>مناسبة للجلسات العائلية أو المجموعات الكبيرة، مريحة ومزودة بكراسي مبطنة.</p>
+        <p class="price">سعر الساعة: 80 جنيه</p>
+        <button class="reserve-btn" onclick="addToCart('تربيزه كبيرة', 80)">احجز الآن</button>
+      </div>
+
+      <div class="table-card">
+        <h3>تربيزه VIP</h3>
+        <p>تجربة فخمة مع خصوصية تامة وخدمة خاصة، مع ديكور راقي ومريح.</p>
+        <p class="price">سعر الساعة: 150 جنيه</p>
+        <button class="reserve-btn" onclick="addToCart('تربيزه VIP', 150)">احجز الآن</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2025 مطعمنا الإلكتروني
+  </footer>
+
+  <script>
+    // تحديث عداد السلة من localStorage
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const countEl = document.getElementById('cart-count');
+      if (countEl) {
+        countEl.textContent = cart.length;
+      }
+    }
+
+    // إضافة التربيزه للسلة
+    function addToCart(name, price) {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      // إضافة العنصر الجديد
+      cart.push({ name, price, quantity: 1 });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      alert('تم إضافة "' + name + '" إلى السلة!');
+    }
+
+    // تهيئة عداد السلة عند تحميل الصفحة
+    updateCartCount();
+  </script>
+</body>
+</html>
